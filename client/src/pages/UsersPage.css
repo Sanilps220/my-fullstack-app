@@ -1,0 +1,224 @@
+.users-page {
+  min-height: calc(100vh - 5.8rem);
+  min-height: calc(100svh - 5.8rem);
+  padding: clamp(2.4rem, 5vw, 5.6rem) clamp(1.6rem, 5vw, 4.8rem);
+  background: #f3f5fb;
+}
+
+.users-page-content {
+  display: grid;
+  gap: 2.8rem;
+  width: min(112rem, 100%);
+  margin: 0 auto;
+}
+
+.users-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.users-page-eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--auth-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.users-page-header h1 {
+  margin: 0;
+  color: var(--auth-text);
+  font-size: clamp(2.8rem, 4vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.users-page-subtitle {
+  margin: 0.8rem 0 0;
+  color: var(--auth-muted);
+  font-size: 1.4rem;
+}
+
+.users-total {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 12rem;
+  padding: 1rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.8rem 2rem rgb(23 32 51 / 4%);
+  text-align: center;
+}
+
+.users-total-count {
+  color: var(--auth-primary);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.users-total-label {
+  color: var(--auth-muted);
+  font-size: 1.2rem;
+}
+
+.users-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.users-role-card {
+  position: relative;
+  display: flex;
+  min-height: 22rem;
+  flex-direction: column;
+  padding: 2.2rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 3rem rgb(23 32 51 / 4%);
+}
+
+.users-role-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.4rem;
+  background: var(--auth-primary);
+  content: '';
+}
+
+.users-role-card[data-role='manager']::before {
+  background: #d98b22;
+}
+
+.users-role-card[data-role='user']::before {
+  background: #2e9b69;
+}
+
+.users-role-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.users-role-mark {
+  display: grid;
+  width: 4.2rem;
+  height: 4.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--auth-primary);
+  background: #edf1ff;
+  border-radius: 1.1rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.users-role-card[data-role='manager'] .users-role-mark {
+  color: #a45e00;
+  background: #fff5df;
+}
+
+.users-role-card[data-role='user'] .users-role-mark {
+  color: #18794e;
+  background: #eaf7f0;
+}
+
+.users-role-name {
+  color: var(--auth-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.users-role-count {
+  margin: 2rem 0 0;
+  color: var(--auth-text);
+  font-size: 3.6rem;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.users-role-description {
+  min-height: 3.9rem;
+  margin: 0.8rem 0 2rem;
+  color: var(--auth-muted);
+  font-size: 1.2rem;
+}
+
+.users-role-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+  color: var(--auth-muted);
+  border-top: 1px solid #edf0f6;
+  font-size: 1.2rem;
+}
+
+.users-role-indicator {
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--auth-primary);
+  border-radius: 50%;
+}
+
+.users-role-card[data-role='manager'] .users-role-indicator {
+  background: #d98b22;
+}
+
+.users-role-card[data-role='user'] .users-role-indicator {
+  background: #2e9b69;
+}
+
+.users-message {
+  padding: 1.6rem;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 1rem;
+  color: var(--auth-muted);
+  font-size: 1.3rem;
+}
+
+.users-message--error {
+  color: #a32132;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+@media (max-width: 760px) {
+  .users-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .users-page-header {
+    align-items: flex-start;
+  }
+
+  .users-page-subtitle {
+    max-width: 25rem;
+  }
+
+  .users-total {
+    min-width: 9rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .users-role-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .users-role-card {
+    min-height: 19rem;
+    padding: 1.8rem;
+  }
+}

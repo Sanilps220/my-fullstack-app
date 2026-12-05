@@ -1,4 +1,4 @@
-export type UserRole = 'user' | 'admin';
+export type UserRole = 'user' | 'admin' | 'manager';
 
 export type TaskStatus = 'todo' | 'in-progress' | 'done';
 
@@ -20,6 +20,7 @@ export interface ITask {
   createdBy: string | IUser;
   createdAt?: string;
   updatedAt?: string;
+  order: number;
 }
 
 // Auth & CRUD DTOs (Data Transfer Objects)

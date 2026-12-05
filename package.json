@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
  "scripts": {
-    "server": "npx tsx watch server/server.ts",
+    "server": "npm run dev --prefix server",
     "client": "npm run dev --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
