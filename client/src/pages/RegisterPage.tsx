@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "../assets/image.png";
 import Logo from "../assets/logo.svg";
 import GoogleSvg from "../assets/icons8-google.svg";
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
-import { usePost } from "../hooks/usePost";
-import { AuthResponse, LoginPayload, RegisterPayload, UserRole } from "../../../shared/types";
-import { useNavigate } from "react-router-dom";
+import { RegisterPayload, UserRole } from "../../../shared/types";
+import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 
-
 const RegisterPage = () => {
-  const [showPassword, setShowPassword] = useState(false);
+  const [searchParams] = useSearchParams();
+  const userRole = searchParams.get("role") as UserRole;
 
+  const [showPassword, setShowPassword] = useState(false);
   const roles = ['Manager', 'User'];
-  const [form, setForm] = useState<RegisterPayload>({ email: '', password: '', name: '', });
+  const [form, setForm] = useState<RegisterPayload>({ email: '', password: '', name: '', role: userRole || 'user' });
     const { register,loading } = useAuth();
 
 
@@ -40,16 +40,16 @@ const RegisterPage = () => {
             <form onSubmit={handleSubmit}>
               <input type="name" placeholder="Full Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
               <input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-              <input
+              {/* <input
                 type="text"
                 list="role-options"
                 placeholder="Role"
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })}
-              />
+              /> */}
               <datalist id="role-options">
                 {roles.map((item) => (
-                  <option key={item} value={item} />
+                  <option key={item} value={item.toLocaleLowerCase()} />
                 ))}
               </datalist>
               <div className="pass-input-div">

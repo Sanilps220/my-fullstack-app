@@ -2,6 +2,7 @@ import { Router } from 'express';
 import type { TaskStatus } from '../../../shared/types.ts';
 import type { TaskSortField } from './task.service.ts';
 import { taskService } from './task.service.ts';
+import { accessFilter } from '../../config/permissions.ts';
 
 const router = Router();
 
@@ -74,6 +75,11 @@ router
         return res.json({ data: task, message: 'Task updated successfully' });
     })
     .delete('/:id', async (req, res) => {
+        try {
+           accessFilter(req.user, 'delete', 'task');
+        } catch (error) {
+            return res.status(403).json({ message: 'Access denied' });
+        }
         if (!req.user) {
             return res.status(401).json({ message: 'Authentication required' });
         }

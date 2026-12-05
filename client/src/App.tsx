@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { PublicRoute, ProtectedRoute } from './components/RouteGuards';
 
@@ -47,6 +48,18 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 4000,
+          style: {
+            background: '#172033',
+            color: '#fff',
+            fontFamily: 'Poppins, Segoe UI, sans-serif',
+            fontSize: '1.4rem',
+          },
+        }}
+      />
     </AuthProvider>
   );
 };

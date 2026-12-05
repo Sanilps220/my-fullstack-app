@@ -5,7 +5,6 @@ import {
   LoginPayload,
   RegisterPayload,
 } from '../../../shared/types';
-import api  from '../utils/axios';
 import { usePost } from '../hooks/usePost';
 
 interface AuthContextType {
@@ -48,7 +47,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const login = async (payload: LoginPayload): Promise<void> => {
     const result = await execute('/auth/login', payload);
-    saveAuthData(result as AuthResponse);
+    if(result) saveAuthData(result as AuthResponse);
   };
 
   const register = async (payload: RegisterPayload): Promise<void> => {  

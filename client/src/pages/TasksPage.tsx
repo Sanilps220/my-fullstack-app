@@ -73,8 +73,10 @@ const TasksPage = () => {
   };
 
   const handleDelete = async (_id: string) => {
-    setTasks((previous) => previous.filter((task) => task._id !== _id));
-    await deleteTask(_id);
+    await deleteTask(_id).then((res) => {
+      if (res) setTasks((previous) => previous.filter((task) => task._id !== _id))
+
+    });
   };
 
   const handleEdit = async (_id: string, nextTitle: string) => {

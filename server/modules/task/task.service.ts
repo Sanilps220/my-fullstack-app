@@ -11,10 +11,10 @@ export interface TaskListFilters {
     sortOrder: 'asc' | 'desc';
 }
 
-const accessFilter = (user: AuthenticatedUser) =>
-    user.role === 'admin'
-        ? {}
-        : { $or: [{ createdBy: user.id }, { assignedTo: user.id }] };
+const getUserFilter = (user: AuthenticatedUser) => user.role === 'admin'
+    ? {}
+    : { $or: [{ createdBy: user.id }, { assignedTo: user.id }] };
+
 
 const escapeRegex = (value: string) =>
     value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -23,7 +23,7 @@ export const taskService = {
     listTasks: (user: AuthenticatedUser, filters: TaskListFilters) => {
         const search = filters.search?.trim();
         const filter = {
-            ...accessFilter(user),
+            ...getUserFilter(user),
             ...(filters.status ? { status: filters.status } : {}),
             ...(search ? {
                 title: { $regex: escapeRegex(search), $options: 'i' },
@@ -43,7 +43,7 @@ export const taskService = {
     },
 
     nextOrder: async (user: AuthenticatedUser, status: TaskStatus) => {
-        const lastTask = await Task.findOne({ ...accessFilter(user), status })
+        const lastTask = await Task.findOne({ ...getUserFilter(user), status })
             .sort({ order: -1, _id: 1 })
             .select('order')
             .lean();
